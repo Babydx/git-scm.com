@@ -1,0 +1,345 @@
+---
+section: "tools"
+subsection: "copilot"
+title: "GitHub Copilot en GitHub.com y GitHub Mobile"
+url: /tools/copilot.html
+lang: es
+---
+
+<div id="main">
+  <h1>GitHub Copilot en GitHub.com y GitHub Mobile</h1>
+
+  <p>
+    Pasa de hacer preguntas sobre un repositorio a planificar cambios de código
+    y revisarlos en una misma sesión con GitHub Copilot en GitHub.com y
+    GitHub Mobile.
+  </p>
+
+  <p>
+    Copilot puede responder preguntas sobre tus repositorios, planificar y
+    realizar cambios, revisar solicitudes de incorporación de cambios y
+    automatizar tareas. Puedes hacer preguntas y delegar trabajo desde una
+    conversación, o usar Copilot directamente en los flujos de trabajo de
+    incidencias y solicitudes de incorporación de cambios.
+  </p>
+
+  <p>
+    Con la experiencia <strong>Copilot in the cloud</strong>, puedes continuar
+    una sesión entre clientes web, móviles y locales, como Copilot app,
+    VS Code y Copilot CLI. El trabajo y el contexto se conservan para que
+    puedas cambiar de dispositivo sin empezar de nuevo.
+  </p>
+
+  <p>
+    Este artículo describe tanto Copilot in the cloud como la experiencia
+    anterior basada en Copilot cloud agent y Copilot Chat.
+  </p>
+
+  <h2>Conceptos clave</h2>
+
+  <p>En el flujo de trabajo intervienen tres componentes:</p>
+
+  <ul>
+    <li><strong>Cliente:</strong> la interfaz desde la que interactúas con Copilot, como GitHub.com, GitHub Mobile, Copilot app, un IDE o Copilot CLI.</li>
+    <li><strong>Sesión:</strong> la conversación y actividad del agente, incluidas tus indicaciones y las respuestas de Copilot.</li>
+    <li><strong>Entorno:</strong> el lugar donde el agente realiza el trabajo, como un sandbox en la nube, un ejecutor de GitHub Actions o un entorno remoto personalizado.</li>
+  </ul>
+
+  <p>
+    Para obtener más información, consulta
+    <a href="https://docs.github.com/es/enterprise-cloud@latest/copilot/concepts/security-governance-and-network-settings/about-cloud-sandboxes">Acerca de los sandboxes en la nube para GitHub Copilot</a>,
+    <a href="https://docs.github.com/es/enterprise-cloud@latest/copilot/concepts/security-governance-and-network-settings/about-cloud-and-local-sandboxes">Acerca de los sandboxes locales y en la nube</a>
+    y
+    <a href="https://docs.github.com/es/enterprise-cloud@latest/copilot/concepts/copilot-surfaces/copilot-in-ides">GitHub Copilot en los IDE</a>.
+  </p>
+
+  <h3>Contexto de sesión</h3>
+
+  <p>
+    Según el punto de entrada, puedes iniciar una sesión con contexto de uno
+    o varios repositorios, una rama, un archivo, una incidencia, una solicitud
+    de incorporación de cambios o un espacio. Añade contexto con el selector
+    de repositorios, el menú <strong>+</strong> o las menciones <code>@</code>.
+    Los conectores de Copilot y los servidores MCP también pueden proporcionar
+    información de servicios compatibles.
+  </p>
+
+  <p>
+    El contexto de sesión es distinto de la memoria de Copilot, que conserva
+    una comprensión a largo plazo de tus repositorios y preferencias entre
+    sesiones. Consulta
+    <a href="https://docs.github.com/es/enterprise-cloud@latest/copilot/concepts/prompting-and-context/copilot-memory">Acerca de la memoria de GitHub Copilot</a>.
+  </p>
+
+  <h2>Elegir un entorno</h2>
+
+  <p>
+    Copilot in the cloud ofrece entornos de sandbox en la nube, basados en
+    GitHub Actions o remotos, conectados a un entorno personalizado. Los
+    sandboxes en la nube permiten reanudar sesiones entre clientes y trabajar
+    en varios repositorios de una misma organización. Las sesiones de GitHub
+    Actions son útiles cuando se necesitan ejecutores autohospedados o una
+    configuración específica de Actions.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Característica</th>
+        <th scope="col">GitHub Actions</th>
+        <th scope="col">Sandbox en la nube</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Continuidad</th>
+        <td>Las sesiones están disponibles en GitHub.com.</td>
+        <td>Las sesiones se pueden compartir y reanudar entre clientes compatibles.</td>
+      </tr>
+      <tr>
+        <th scope="row">Repositorios</th>
+        <td>La sesión trabaja en el repositorio especificado al iniciar la tarea.</td>
+        <td>La sesión puede trabajar en varios repositorios de una misma organización.</td>
+      </tr>
+      <tr>
+        <th scope="row">Retención del chat</th>
+        <td>Los datos se conservan durante 28 días.</td>
+        <td>Los datos se conservan mientras la cuenta esté activa.</td>
+      </tr>
+      <tr>
+        <th scope="row">Entorno personalizado</th>
+        <td>Admite configuración específica de Actions, redes y ejecutores autohospedados.</td>
+        <td>Respeta las listas de permitidos del firewall, pero no admite recursos de cómputo personalizados ni ejecutores autohospedados.</td>
+      </tr>
+      <tr>
+        <th scope="row">Personalización</th>
+        <td>Admite instrucciones personalizadas, servidores MCP y exclusiones de contenido.</td>
+        <td>Admite instrucciones, dotfiles, servidores MCP, conectores y exclusiones de contenido.</td>
+      </tr>
+      <tr>
+        <th scope="row">Ideal para</th>
+        <td>Integraciones específicas del repositorio y entornos personalizados.</td>
+        <td>Trabajo entre repositorios y sesiones que continúan entre dispositivos.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>
+    Los entornos en la nube y las sesiones basadas en GitHub Actions consumen
+    la misma asignación mensual de créditos de IA de la cuenta. Consulta
+    <a href="https://docs.github.com/es/enterprise-cloud@latest/billing/concepts/product-billing/cloud-and-local-sandboxes">Facturación de los sandboxes locales y en la nube para GitHub Copilot</a>.
+  </p>
+
+  <h2>Cómo empezar</h2>
+
+  <p>Puedes iniciar una sesión desde distintos puntos de GitHub:</p>
+
+  <ul>
+    <li>La página principal de Copilot en <a href="https://github.com/copilot">github.com/copilot</a>.</li>
+    <li>El panel de Copilot que aparece al iniciar una sesión desde un archivo, una incidencia o una solicitud de incorporación de cambios.</li>
+    <li>El panel de GitHub en <a href="https://github.com">github.com</a>.</li>
+    <li>La pestaña <strong>Agents</strong> o el panel de agentes de un repositorio.</li>
+  </ul>
+
+  <h2>Formas de trabajar con Copilot</h2>
+
+  <h3>Hacer preguntas</h3>
+
+  <p>
+    El chat puede explicar código, sugerir correcciones, generar pruebas o
+    comparar enfoques. Las preguntas de seguimiento te permiten afinar una
+    solicitud sin iniciar otra conversación. Entre otras tareas, puedes crear
+    ramas, actualizar archivos y crear o modificar incidencias. La búsqueda
+    semántica de código se limita a las ramas predeterminadas.
+  </p>
+
+  <h3>Delegar trabajo</h3>
+
+  <p>
+    Copilot puede investigar un repositorio, planificar cambios e
+    implementarlos en segundo plano. En el entorno de desarrollo en la nube,
+    puede editar archivos y ejecutar pruebas y linters. También puede usar el
+    equipo para interactuar con aplicaciones de escritorio y un navegador,
+    por ejemplo, para comprobar cómo se ven y funcionan los cambios. Consulta
+    <a href="https://docs.github.com/es/enterprise-cloud@latest/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/computer-use#computer-use-in-cloud-sessions">Acerca del uso del equipo en GitHub Copilot</a>.
+  </p>
+
+  <p>
+    Copilot trabaja con el repositorio y la rama que indiques. Puedes revisar
+    los cambios propuestos y pedir ajustes antes de crear una solicitud de
+    incorporación de cambios. También puedes asignarle alertas de análisis de
+    código desde una campaña de seguridad; consulta
+    <a href="https://docs.github.com/es/enterprise-cloud@latest/code-security/how-tos/manage-security-alerts/remediate-alerts-at-scale/fixing-alerts-in-security-campaign#assigning-alerts-to-copilot">Corregir alertas de una campaña de seguridad</a>.
+  </p>
+
+  <h3>Revisar código</h3>
+
+  <p>
+    La revisión de código de Copilot examina los cambios de una solicitud de
+    incorporación de cambios, identifica posibles problemas y sugiere
+    correcciones. Puedes solicitar una revisión o configurar revisiones
+    automáticas; después, revisa y aplica los cambios sugeridos. Consulta
+    <a href="https://docs.github.com/es/enterprise-cloud@latest/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review">Revisión de código agéntica</a>.
+  </p>
+
+  <p>
+    Copilot también puede resumir los cambios en la descripción o en un
+    comentario de la solicitud. El resumen ayuda a los revisores a entender
+    el cambio, pero no sustituye la revisión de código. Consulta
+    <a href="https://docs.github.com/es/enterprise-cloud@latest/copilot/how-tos/copilot-on-github/copilot-for-github-tasks/create-a-pr-summary">Crear un resumen de una solicitud de incorporación de cambios</a>.
+  </p>
+
+  <h3>Preparar solicitudes para la fusión</h3>
+
+  <p>
+    Agent Merge puede supervisar una solicitud de incorporación de cambios y
+    ayudar a resolver bloqueos seleccionados, como ejecuciones fallidas de
+    GitHub Actions, conflictos de combinación, comentarios de revisión y
+    problemas de seguridad. Para habilitarlo, selecciona <strong>Watch and
+    fix</strong> en el cuadro de fusión. También puedes habilitarlo
+    automáticamente para tus solicitudes o para las de un repositorio o una
+    organización. Consulta
+    <a href="https://docs.github.com/es/enterprise-cloud@latest/copilot/how-tos/copilot-on-github/use-copilot-agents/get-pull-requests-ready-to-merge">Preparar solicitudes de incorporación de cambios para la fusión con Agent Merge</a>.
+  </p>
+
+  <h3>Automatizar tareas</h3>
+
+  <p>
+    Las automatizaciones permiten definir una tarea y hacer que Copilot la
+    ejecute según una programación o en respuesta a eventos del repositorio.
+    Por ejemplo, puede clasificar incidencias o preparar notas de una
+    versión. Puedes crear y administrar automatizaciones desde la pestaña
+    <strong>Agents</strong> de un repositorio. Están disponibles en
+    repositorios privados e internos que cumplen los requisitos. Consulta
+    <a href="https://docs.github.com/es/enterprise-cloud@latest/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-automations">Acerca de las automatizaciones de Copilot</a>.
+  </p>
+
+  <p>
+    Los flujos de trabajo agénticos de GitHub ofrecen otra forma de
+    automatizar tareas. Se definen en lenguaje natural en archivos Markdown
+    y se ejecutan como flujos de trabajo de GitHub Actions. Pueden utilizar
+    Copilot u otro agente de codificación compatible. Consulta
+    <a href="https://docs.github.com/es/enterprise-cloud@latest/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-github-agentic-workflows">Acerca de los flujos de trabajo agénticos de GitHub</a>.
+  </p>
+
+  <h2>Historial de sesiones y control remoto</h2>
+
+  <p>
+    Los registros de sesión muestran el trabajo realizado y las herramientas
+    utilizadas. Las sesiones compartidas y las solicitudes de incorporación
+    de cambios permiten que las personas con acceso al repositorio sigan el
+    trabajo y revisen los cambios. Los registros no sustituyen tu propia
+    revisión ni las pruebas.
+  </p>
+
+  <p>
+    Puedes habilitar el control remoto para supervisar y dirigir una sesión
+    iniciada desde Copilot CLI. La sesión sigue ejecutándose en el equipo
+    local original, que debe permanecer conectado. También puedes consultar
+    el historial sincronizado de las sesiones que hayas iniciado, siempre
+    que la sincronización esté habilitada y permitida por las políticas de
+    la organización. Para obtener más información, consulta
+    <a href="https://docs.github.com/es/enterprise-cloud@latest/copilot/how-tos/copilot-on-github/use-copilot-agents/manage-and-track-agents">Administrar y hacer seguimiento de sesiones de agentes</a>
+    y
+    <a href="https://docs.github.com/es/enterprise-cloud@latest/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-remote-control">Control remoto de sesiones de GitHub Copilot CLI</a>.
+  </p>
+
+  <h2>Personalizar Copilot</h2>
+
+  <p>
+    Las instrucciones personalizadas permiten guardar preferencias personales,
+    convenciones del repositorio e instrucciones de la organización. Los
+    espacios organizan contexto compartido; los agentes y las aptitudes
+    personalizadas proporcionan instrucciones específicas para el trabajo
+    delegado. Los servidores MCP conectan agentes con herramientas y datos
+    adicionales, y los hooks pueden ejecutar comandos para validar o registrar
+    el trabajo.
+  </p>
+
+  <p>
+    En los sandboxes en la nube, un repositorio de dotfiles también puede
+    proporcionar instrucciones, aptitudes y agentes personalizados para
+    sesiones que abarcan varios repositorios. Los conectores de GitHub y los
+    servidores MCP personales pueden añadir servicios y contexto. Estas
+    personalizaciones no se aplican a las sesiones basadas en GitHub Actions.
+    Consulta
+    <a href="https://docs.github.com/es/enterprise-cloud@latest/copilot/how-tos/copilot-on-github/customize-copilot">Personalizar Copilot</a>,
+    <a href="https://docs.github.com/es/enterprise-cloud@latest/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/personalize-cloud-sessions">Personalizar sesiones en la nube</a>,
+    <a href="https://docs.github.com/es/enterprise-cloud@latest/copilot/concepts/customizations/copilot-connectors">Conectores de Copilot</a>
+    y
+    <a href="https://docs.github.com/es/enterprise-cloud@latest/copilot/concepts/customizations/mcp">Protocolo de contexto de modelo (MCP)</a>.
+  </p>
+
+  <h3>Modelos de IA</h3>
+
+  <p>
+    Puedes cambiar el modelo que utiliza Copilot para generar respuestas.
+    Los modelos disponibles dependen del plan, de las políticas de la cuenta
+    y, en Copilot in the cloud, de cómo se inicie la tarea. Consulta
+    <a href="https://docs.github.com/es/enterprise-cloud@latest/copilot/reference/ai-models/supported-models">Modelos de IA compatibles con GitHub Copilot</a>
+    y
+    <a href="https://docs.github.com/es/enterprise-cloud@latest/copilot/how-tos/use-copilot-agents/cloud-agent/changing-the-ai-model">Cambiar el modelo de IA del agente en la nube</a>.
+  </p>
+
+  <h2>Acceso, limitaciones y compatibilidad</h2>
+
+  <p>
+    Las funciones disponibles dependen de tu plan y de las políticas de la
+    organización. Los propietarios y administradores pueden desactivar
+    Copilot en determinados repositorios. Para consultar la configuración,
+    los límites de uso y la facturación, visita
+    <a href="https://docs.github.com/es/enterprise-cloud@latest/copilot/how-tos/copilot-on-github/set-up-copilot">Configurar Copilot</a>
+    y
+    <a href="https://docs.github.com/es/enterprise-cloud@latest/copilot/concepts/billing-and-usage">Facturación y uso de GitHub Copilot</a>.
+    El acceso a datos y sesiones de la organización puede requerir inicio de
+    sesión único. Sin acceso de escritura al repositorio, la sesión es de
+    solo lectura.
+  </p>
+
+  <ul>
+    <li><strong>Acceso al repositorio:</strong> las sesiones de GitHub Actions solo pueden modificar el repositorio indicado al iniciar la tarea; los sandboxes en la nube pueden trabajar con varios repositorios.</li>
+    <li><strong>Contexto:</strong> en GitHub Actions, el servidor MCP de GitHub solo accede de forma predeterminada al contexto del repositorio actual. El acceso se puede ampliar mediante la configuración MCP del repositorio.</li>
+    <li><strong>Ramas y solicitudes:</strong> Copilot trabaja en una rama a la vez y puede abrir una solicitud de incorporación de cambios por tarea.</li>
+    <li><strong>Duración:</strong> una sesión de Copilot basada en GitHub Actions tiene un límite de ejecución de 59 minutos. Si la tarea supera ese límite, la sesión se detiene.</li>
+    <li><strong>Reglas del repositorio:</strong> los conjuntos de reglas o las protecciones de rama pueden impedir la creación o actualización de solicitudes. Los administradores pueden configurar excepciones para Copilot.</li>
+    <li><strong>Alojamiento:</strong> Copilot solo funciona con repositorios alojados en GitHub.</li>
+  </ul>
+
+  <p>
+    Copilot puede generar código incorrecto o poco óptimo, incluido código
+    con vulnerabilidades de seguridad. Revisa y prueba los resultados antes
+    de utilizarlos en producción. Consulta
+    <a href="https://docs.github.com/es/enterprise-cloud@latest/copilot/responsible-use/agents">Uso responsable de los agentes de GitHub Copilot</a>
+    y
+    <a href="https://docs.github.com/es/enterprise-cloud@latest/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations">Riesgos y mitigaciones del agente en la nube</a>.
+  </p>
+
+  <h2>La experiencia anterior</h2>
+
+  <p>
+    La experiencia anterior separaba Copilot Chat de las tareas delegadas al
+    agente en la nube. Estas tareas se ejecutaban en GitHub Actions y, por lo
+    general, los puntos de entrada web usaban ese entorno de forma
+    predeterminada. Copilot in the cloud permite elegir el entorno cuando la
+    opción está disponible y continuar la sesión entre clientes.
+  </p>
+
+  <p>
+    En la experiencia anterior, una sesión de chat podía incluir un archivo,
+    una incidencia, una solicitud de incorporación de cambios, un repositorio
+    y una rama. No se podían adjuntar automáticamente varios repositorios:
+    era necesario seleccionarlos manualmente. Al iniciar una sesión desde
+    Copilot Chat, el entorno de GitHub Actions se seleccionaba
+    automáticamente.
+  </p>
+
+  <h2>Más información</h2>
+
+  <ul>
+    <li><a href="https://docs.github.com/es/enterprise-cloud@latest/copilot/how-tos/copilot-on-github">GitHub Copilot en GitHub</a></li>
+    <li><a href="https://docs.github.com/es/enterprise-cloud@latest/copilot/how-tos/use-copilot-agents/cloud-agent">Guías del agente en la nube de GitHub Copilot</a></li>
+    <li><a href="https://docs.github.com/es/enterprise-cloud@latest/copilot/tutorials/copilot-cookbook">Recetario de GitHub Copilot</a></li>
+    <li><a href="https://docs.github.com/es/enterprise-cloud@latest/copilot/concepts/agent-capabilities/choosing-and-delegating-agent-work/about-copilot-integrations">Integraciones de Copilot</a>, para delegar trabajo desde herramientas como Microsoft Teams y Slack.</li>
+    <li><a href="https://docs.github.com/es/enterprise-cloud@latest/copilot/concepts/billing-and-usage/copilot-usage-metrics/copilot-metrics">Métricas de uso de GitHub Copilot</a>, con datos sobre solicitudes de incorporación de cambios y su tiempo hasta la fusión.</li>
+  </ul>
+</div>
